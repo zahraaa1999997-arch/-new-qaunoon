@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}خلاصه‌های حقوقی - قانون‌یار{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto space-y-6">
+    <div class="site-hero__card p-6">
+        <h1 class="text-xl font-black text-[color:var(--color-primary)]">خلاصه‌های حقوقی</h1>
+        <p class="text-xs text-[color:var(--color-muted)] mt-2">نمونه محتوای قابل جایگزینی با JSON اختصاصی شما</p>
+    </div>
+    <div class="grid gap-4">
+        {% for item in summaries %}
+        <article class="site-card">
+            <div class="flex items-center justify-between gap-3">
+                <h2 class="font-black text-[color:var(--color-primary)]">{{ item.title }}</h2>
+                {% if item.article %}<span class="site-pill text-xs">ماده {{ item.article.number }}</span>{% endif %}
+            </div>
+            <p class="text-sm leading-8 mt-3">{{ item.summary_text }}</p>
+            {% if item.key_points %}
+            <ul class="mt-3 space-y-1 text-xs text-[color:var(--color-muted)]">
+                {% for point in item.key_points %}<li>• {{ point }}</li>{% endfor %}
+            </ul>
+            {% endif %}
+        </article>
+        {% empty %}
+        <div class="site-card text-center p-10">خلاصه‌ای ثبت نشده است.</div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

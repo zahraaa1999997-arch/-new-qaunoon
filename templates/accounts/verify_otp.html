@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}تایید کد ورود - قانون‌یار{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto py-10">
+    <div class="site-hero__card p-8 text-center">
+        <div class="w-16 h-16 rounded-2xl site-card__icon flex items-center justify-center mx-auto mb-4">
+            <i data-lucide="shield-check" class="w-8 h-8"></i>
+        </div>
+        <h3 class="text-xl font-black text-[color:var(--color-primary)] mb-2">تایید کد یک‌بارمصرف</h3>
+        <p class="text-sm text-[color:var(--color-muted)] mb-6">کد ۵ رقمی فرستاده‌شده به شماره <strong>{{ phone_number }}</strong> را وارد کنید</p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="rounded-2xl border border-[color:var(--border-color)] bg-[color:var(--bg-card-strong)] p-3 mb-4 text-sm text-[color:var(--color-muted)]">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post" class="space-y-4 text-right">
+            {% csrf_token %}
+            <div class="text-right">
+                <label class="block text-sm font-bold text-[color:var(--color-muted)] mb-2">کد تایید</label>
+                <input type="text" name="code" class="site-input text-center dir-ltr text-2xl tracking-[0.4em]" maxlength="5" required autofocus>
+            </div>
+            <button type="submit" class="site-btn site-btn--primary w-full">ورود به حساب</button>
+        </form>
+
+        <div class="mt-4">
+            <a href="{% url 'login_phone_web' %}" class="text-sm text-[color:var(--color-muted)] hover:text-[color:var(--color-primary)]">تغییر شماره موبایل</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

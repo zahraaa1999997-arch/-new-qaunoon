@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}لیست قوانین و مواد — قانون‌یار{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <div class="site-hero__card p-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+            <div>
+                <h1 class="text-2xl font-black flex items-center gap-2 text-[color:var(--color-primary)]">
+                    <i data-lucide="book-open" class="w-6 h-6 text-[color:var(--color-accent)]"></i>
+                    بانک مواد قانونی و نکات تحلیلی
+                </h1>
+                <p class="text-xs mt-1 text-[color:var(--color-muted)]">جستجو در مواد، عناوین و نکات اساتید حقوق</p>
+            </div>
+        </div>
+
+        <form method="GET" class="relative">
+            <div class="relative flex items-center">
+                <i data-lucide="search" class="absolute right-4 w-5 h-5 text-[color:var(--color-muted)]"></i>
+                <input type="text" name="q" value="{{ query|default:'' }}" 
+                       placeholder="جستجو در شماره ماده، متن قانون یا نکات کاتوزیان..." 
+                       class="site-input pr-12 text-sm">
+                <button type="submit" class="site-btn site-btn--primary absolute left-2 btn-sm px-4">
+                    جستجو
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="space-y-4">
+        {% for article in articles %}
+        <div class="site-card transition-all duration-300 hover:-translate-y-0.5">
+            <div class="flex items-center justify-between mb-3">
+                <span class="site-pill">
+                    ماده {{ article.number }}
+                </span>
+                <span class="text-xs text-[color:var(--color-muted)] flex items-center gap-1">
+                    <i data-lucide="folder" class="w-3.5 h-3.5"></i>
+                    {{ article.category.name|default:"قانون مدنی" }}
+                </span>
+            </div>
+
+            <p class="text-base leading-loose font-normal mb-4">
+                {{ article.content }}
+            </p>
+
+            {% if article.katouzian_note %}
+            <div class="rounded-2xl p-4 border-r-4 border-[color:var(--color-accent)] bg-[color:var(--bg-card-strong)] text-xs leading-relaxed my-2">
+                <div class="font-bold flex items-center gap-1.5 mb-1 text-[color:var(--color-primary)]">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    نکته تحلیلی استاد کاتوزیان:
+                </div>
+                <p class="text-[color:var(--color-muted)]">{{ article.katouzian_note.note_text|truncatewords:30 }}</p>
+            </div>
+            {% endif %}
+
+            <div class="pt-3 border-t border-[color:var(--border-color)] flex justify-end">
+                <a href="/laws/web/{{ article.id }}/" class="site-btn site-btn--secondary text-xs px-4 py-2">
+                    مشاهده جزئیات و آرای مرتبط
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+        {% empty %}
+        <div class="site-card text-center p-12">
+            <i data-lucide="file-search" class="w-12 h-12 mx-auto text-[color:var(--color-muted)] mb-3 opacity-40"></i>
+            <p class="text-[color:var(--color-muted)] text-sm">ماده‌ای با این مشخصات یافت نشد.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ quiz.title }} — قانون‌یار{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto space-y-6">
+    <div class="flex items-center justify-between">
+        <a href="/quizzes/web/" class="site-btn site-btn--secondary text-xs px-4 py-2">
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            انصراف و بازگشت
+        </a>
+        <span class="site-pill text-xs">
+            <i data-lucide="timer" class="w-3.5 h-3.5"></i>
+            زمان باقی‌مانده: ۱۵:۰۰
+        </span>
+    </div>
+
+    <form method="POST" class="site-hero__card p-6 md:p-8 space-y-6">
+        {% csrf_token %}
+        <div class="border-b border-[color:var(--border-color)] pb-4">
+            <h1 class="text-lg font-black text-[color:var(--color-primary)]">{{ quiz.title }}</h1>
+        </div>
+
+        {% for question in quiz.questions.all %}
+        <div class="space-y-3 pt-2">
+            <div class="flex items-start gap-2">
+                <span class="site-pill text-xs mt-1">{{ forloop.counter }}</span>
+                <p class="font-bold text-sm leading-relaxed">{{ question.text }}</p>
+            </div>
+
+            <div class="space-y-2 pr-6">
+                {% for choice in question.choices.all %}
+                <label class="flex items-center gap-3 p-3 rounded-2xl border border-[color:var(--border-color)] cursor-pointer transition bg-[color:var(--bg-card-strong)] hover:border-[color:var(--color-accent)]">
+                    <input type="radio" name="question_{{ question.id }}" value="{{ choice.id }}" class="accent-[color:var(--color-accent)]">
+                    <span class="text-xs leading-relaxed text-[color:var(--color-text)]">{{ choice.text }}</span>
+                </label>
+                {% endfor %}
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-xs text-[color:var(--color-muted)] text-center py-6">سوالی برای این آزمون یافت نشد.</p>
+        {% endfor %}
+
+        <div class="pt-4 border-t border-[color:var(--border-color)]">
+            <button type="submit" class="site-btn site-btn--primary w-full">
+                ثبت و ارسال پاسخ‌ها
+                <i data-lucide="check-circle" class="w-4 h-4"></i>
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

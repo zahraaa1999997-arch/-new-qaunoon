@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}آزمون‌های آنلاین — قانون‌یار{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <div class="site-hero__card p-6">
+        <div class="flex items-center gap-3">
+            <div class="site-card__icon">
+                <i data-lucide="help-circle" class="w-6 h-6"></i>
+            </div>
+            <div>
+                <h1 class="text-xl font-black text-[color:var(--color-primary)]">آزمون‌های خودسنجی وکالت</h1>
+                <p class="text-xs mt-1 text-[color:var(--color-muted)]">ارزیابی سطح تسلط بر مواد قانونی و نکات آزمونی</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {% for quiz in quizzes %}
+        <div class="site-card flex flex-col justify-between transition-all duration-300 hover:-translate-y-0.5">
+            <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                    <span class="site-pill text-xs">
+                        {{ quiz.category|default:"عمومی" }}
+                    </span>
+                    <span class="text-xs text-[color:var(--color-muted)] flex items-center gap-1">
+                        <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                        {{ quiz.time_limit|default:"۱۵" }} دقیقه
+                    </span>
+                </div>
+                <h2 class="text-base font-bold">{{ quiz.title }}</h2>
+                <p class="text-xs text-[color:var(--color-muted)] line-clamp-2 leading-relaxed">{{ quiz.description|default:"آزمون چهارگزینه‌ای جهت سنجش میزان یادگیری مواد قانونی." }}</p>
+            </div>
+
+            <div class="pt-4 mt-4 border-t border-[color:var(--border-color)] flex items-center justify-between">
+                <span class="text-xs text-[color:var(--color-muted)] flex items-center gap-1">
+                    <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                    {{ quiz.questions.count|default:10 }} سوال
+                </span>
+                <a href="/quizzes/web/{{ quiz.id }}/" class="site-btn site-btn--primary text-xs px-4 py-2">
+                    شروع آزمون
+                    <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                </a>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-span-full site-card text-center p-12">
+            <i data-lucide="file-question" class="w-12 h-12 mx-auto text-[color:var(--color-muted)] mb-3 opacity-40"></i>
+            <p class="text-[color:var(--color-muted)] text-sm">در حال حاضر آزمونی فعال نیست.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

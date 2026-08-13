@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}ماده {{ article.number }} — قانون‌یار{% endblock %}
+
+{% block content %}
+<div class="space-y-6 max-w-3xl mx-auto">
+    <a href="/laws/web/" class="site-btn site-btn--secondary text-xs px-4 py-2">
+        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        بازگشت به لیست قوانین
+    </a>
+
+    <div class="site-hero__card p-8 space-y-6">
+        <div class="flex items-center justify-between border-b border-[color:var(--border-color)] pb-4">
+            <span class="site-pill">
+                ماده {{ article.number }}
+            </span>
+            <span class="text-xs text-[color:var(--color-muted)]">
+                {{ article.category.name|default:"قانون مدنی" }}
+            </span>
+        </div>
+
+        <div class="space-y-2">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-[color:var(--color-muted)]">متن صریح ماده</h2>
+            <p class="text-lg leading-loose font-medium">
+                {{ article.content }}
+            </p>
+        </div>
+
+        {% if article.katouzian_note %}
+        <div class="rounded-2xl p-5 border-r-4 border-[color:var(--color-accent)] bg-[color:var(--bg-card-strong)] text-sm leading-relaxed space-y-2">
+            <div class="font-bold flex items-center gap-2 text-[color:var(--color-primary)]">
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+                نکته تحلیلی و تفسیر حقوقی
+            </div>
+            <p class="text-[color:var(--color-muted)] leading-loose">
+                {{ article.katouzian_note.note_text }}
+            </p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

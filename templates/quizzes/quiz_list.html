@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}آزمون و فلش‌کارت - قانون‌یار{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <div class="site-hero__card p-6">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="site-card__icon">
+                    <i data-lucide="help-circle" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-black text-[color:var(--color-primary)]">آزمون‌ها و فلش‌کارت‌های حقوقی</h1>
+                    <p class="text-xs mt-1 text-[color:var(--color-muted)]">تست‌زنی چهارگزینه‌ای، مرور فلش‌کارت، خلاصه‌ها و نکات مهم آزمونی</p>
+                </div>
+            </div>
+            <a href="{% url 'random_quiz_web' %}" class="site-btn site-btn--primary">
+                <i data-lucide="shuffle" class="w-4 h-4"></i>
+                آزمون تصادفی شبیه وکالت
+            </a>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <a href="{% url 'flashcards_web' %}" class="site-card hover:-translate-y-0.5 transition">
+            <i data-lucide="layers" class="w-6 h-6 text-[color:var(--color-primary)]"></i>
+            <h2 class="font-bold mt-3">فلش‌کارت‌ها</h2>
+            <p class="text-xs text-[color:var(--color-muted)] mt-1">مرور سؤال و پاسخ مواد قانونی</p>
+        </a>
+        <a href="{% url 'summaries_web' %}" class="site-card hover:-translate-y-0.5 transition">
+            <i data-lucide="file-text" class="w-6 h-6 text-[color:var(--color-primary)]"></i>
+            <h2 class="font-bold mt-3">خلاصه‌ها</h2>
+            <p class="text-xs text-[color:var(--color-muted)] mt-1">جمع‌بندی سریع مواد و مفاهیم</p>
+        </a>
+        <a href="{% url 'exam_tips_web' %}" class="site-card hover:-translate-y-0.5 transition">
+            <i data-lucide="lightbulb" class="w-6 h-6 text-[color:var(--color-primary)]"></i>
+            <h2 class="font-bold mt-3">نکات مهم آزمونی</h2>
+            <p class="text-xs text-[color:var(--color-muted)] mt-1">نکات تستی و دام‌های رایج</p>
+        </a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {% for quiz in quizzes %}
+        <div class="site-card transition-all duration-300 hover:-translate-y-0.5">
+            <div class="flex items-center justify-between gap-3">
+                <h2 class="font-bold text-[color:var(--color-primary)]">{{ quiz.title }}</h2>
+                {% if quiz.negative_marking %}
+                <span class="site-pill text-xs">نمره منفی</span>
+                {% endif %}
+            </div>
+            <p class="text-sm text-[color:var(--color-muted)] mt-2 leading-7">{{ quiz.description|default:"مرور نکات و سوالات چهارگزینه‌ای" }}</p>
+            <div class="flex flex-wrap gap-2 mt-3 text-xs text-[color:var(--color-muted)]">
+                <span>تعداد: {{ quiz.question_count }}</span>
+                <span>زمان: {{ quiz.duration_minutes }} دقیقه</span>
+                {% if quiz.random_questions %}<span>تصادفی</span>{% endif %}
+            </div>
+            <a href="{% url 'take_quiz_web' quiz.id %}" class="site-btn site-btn--primary mt-4 w-full">شروع آزمون</a>
+        </div>
+        {% empty %}
+        <div class="col-span-full site-card text-center p-12">
+            <i data-lucide="hourglass" class="w-12 h-12 mx-auto text-[color:var(--color-muted)] mb-3 opacity-40"></i>
+            <p class="text-[color:var(--color-muted)] text-sm">آزمونی یافت نشد.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

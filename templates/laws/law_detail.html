@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}ماده {{ article.number }} {{ article.category.title }} - قانون‌یار{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto space-y-5">
+    <nav class="flex items-center gap-2 text-sm text-[color:var(--color-muted)]">
+        <a href="/" class="hover:text-[color:var(--color-primary)]">خانه</a>
+        <span>/</span>
+        <a href="/laws/web/" class="hover:text-[color:var(--color-primary)]">بانک قوانین</a>
+        <span>/</span>
+        <span class="text-[color:var(--color-primary)]">{{ article.category.title }}</span>
+    </nav>
+
+    <div class="site-hero__card p-6">
+        <div class="flex items-center justify-between gap-4">
+            <div>
+                <span class="site-pill">ماده {{ article.number }}</span>
+                <h1 class="text-xl font-black text-[color:var(--color-primary)] mt-3">{{ article.title|default:"ماده قانونی" }}</h1>
+                <p class="text-sm text-[color:var(--color-muted)] mt-1">{{ article.category.title }}</p>
+            </div>
+            <button class="site-card__icon" title="نشان‌کردن ماده">
+                <i data-lucide="bookmark" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <div class="rounded-2xl border border-[color:var(--border-color)] bg-[color:var(--bg-card-strong)] p-5 mt-6 leading-8 text-[color:var(--color-text)]">
+            {{ article.content }}
+        </div>
+    </div>
+
+    <div class="site-card space-y-4">
+        <div class="rounded-2xl border border-[color:var(--border-color)] bg-[color:var(--bg-card-strong)] p-4">
+            <div class="flex items-center gap-2 font-bold text-[color:var(--color-primary)] mb-2">
+                <i data-lucide="lightbulb" class="w-4 h-4"></i>
+                نکته دکترین (دکتر کاتوزیان)
+            </div>
+            {% if article.katouzian_note %}
+            <p class="text-sm leading-8 text-[color:var(--color-text)]">{{ article.katouzian_note.note_text }}</p>
+            {% else %}
+            <p class="text-sm text-[color:var(--color-muted)]">نکته اختصاصی برای این ماده ثبت نشده است.</p>
+            {% endif %}
+        </div>
+
+        <div class="rounded-2xl border border-[color:var(--border-color)] bg-[color:var(--bg-card-strong)] p-4">
+            <div class="flex items-center gap-2 font-bold text-[color:var(--color-primary)] mb-2">
+                <i data-lucide="file-text" class="w-4 h-4"></i>
+                آراء وحدت رویه مرتبط
+            </div>
+            <p class="text-sm leading-8 text-[color:var(--color-text)]">
+                رأی وحدت رویه شماره ۷۹۲: در صورت عدم پیش‌بینی حق فسخ، اصل بر بقای عقد و الزام به ایفاء تعهد است.
+            </p>
+        </div>
+    </div>
+
+    <div class="text-center">
+        <a href="/laws/web/" class="site-btn site-btn--secondary">
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            بازگشت به بانک قوانین
+        </a>
+    </div>
+</div>
+{% endblock %}

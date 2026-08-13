@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}وضعیت تراکنش - قانون‌یار{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto py-8">
+    {% if status == 'success' %}
+    <div class="site-hero__card text-center p-8">
+        <div class="w-16 h-16 rounded-2xl site-card__icon flex items-center justify-center mx-auto mb-4">
+            <i data-lucide="check-circle" class="w-8 h-8 text-emerald-600"></i>
+        </div>
+        <h4 class="text-xl font-black text-[color:var(--color-primary)] mb-2">پرداخت با موفقیت انجام شد</h4>
+        <p class="text-sm text-[color:var(--color-muted)] mb-4">اشتراک شما با موفقیت فعال شد و هم‌اکنون می‌توانید از تمامی امکانات استفاده کنید.</p>
+
+        <div class="rounded-2xl p-4 text-right border border-[color:var(--border-color)] bg-[color:var(--bg-card-strong)] mb-4">
+            <div class="flex justify-between mb-2 text-sm">
+                <span class="text-[color:var(--color-muted)]">کد پیگیری تراکنش:</span>
+                <span class="font-bold">TRX-{{ transaction_id|default:"984102" }}</span>
+            </div>
+            <div class="flex justify-between mb-2 text-sm">
+                <span class="text-[color:var(--color-muted)]">پلن خریداری‌شده:</span>
+                <span class="font-bold">اشتراک ۳ ماهه پرو</span>
+            </div>
+            <div class="flex justify-between text-sm">
+                <span class="text-[color:var(--color-muted)]">اعتبار تا تاریخ:</span>
+                <span class="font-bold text-[color:var(--color-primary)]">۱۴۰۵/۰۸/۱۵</span>
+            </div>
+        </div>
+
+        <a href="/accounts/dashboard/" class="site-btn site-btn--primary">
+            <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+            ورود به داشبورد
+        </a>
+    </div>
+    {% else %}
+    <div class="site-hero__card text-center p-8">
+        <div class="w-16 h-16 rounded-2xl site-card__icon flex items-center justify-center mx-auto mb-4">
+            <i data-lucide="x-circle" class="w-8 h-8 text-red-500"></i>
+        </div>
+        <h4 class="text-xl font-black text-red-500 mb-2">پرداخت ناموفق بود</h4>
+        <p class="text-sm text-[color:var(--color-muted)] mb-4">تراکنش توسط کاربر لغو شد یا مشکلی در ارتباط با درگاه بانک به وجود آمد.</p>
+
+        <div class="flex justify-center gap-3">
+            <a href="/plans/" class="site-btn site-btn--secondary">تلاش مجدد</a>
+            <a href="/accounts/dashboard/" class="site-btn site-btn--primary">بازگشت به داشبورد</a>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

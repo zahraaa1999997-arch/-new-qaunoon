@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block title %}فلش‌کارت‌های حقوقی - قانون‌یار{% endblock %}
+
+{% block extra_css %}
+<style>
+    .flashcard-scene { perspective: 1000px; min-height: 380px; }
+    .flashcard { width: 100%; height: 100%; min-height: 380px; position: relative; transition: transform 0.6s ease-in-out; transform-style: preserve-3d; cursor: pointer; }
+    .flashcard.is-flipped { transform: rotateY(180deg); }
+    .flashcard-face { position: absolute; width: 100%; height: 100%; -webkit-backface-visibility: hidden; backface-visibility: hidden; border-radius: 1.25rem; display: flex; flex-direction: column; justify-content: space-between; padding: 2.5rem; }
+    .flashcard-face-front { background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-card-strong) 100%); border: 1px solid var(--border-color); }
+    .flashcard-face-back { background: linear-gradient(135deg, rgba(122, 31, 61, 0.08) 0%, rgba(201, 91, 109, 0.12) 100%); border: 1px solid var(--border-color); transform: rotateY(180deg); }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto space-y-6">
+    <div class="site-hero__card flex flex-col md:flex-row items-center justify-between gap-4 p-4">
+        <a href="{% url 'quiz_list_web' %}" class="site-btn site-btn--secondary text-xs">
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>آزمون‌ها
+        </a>
+        <div class="text-center">
+            <h4 class="font-black text-[color:var(--color-primary)]">مرور فلش‌کارت‌های آزمونی</h4>
+            <p class="text-xs text-[color:var(--color-muted)] mt-1">روی کارت ضربه بزنید تا پاسخ را ببینید</p>
+        </div>
+        <span class="site-pill" id="cardProgress">کارت ۱ از {{ flashcards|length }}</span>
+    </div>
+
+    <div class="flashcard-scene">
+        {% for card in flashcards %}
+        <div class="flashcard {% if not forloop.first %}hidden{% endif %}" id="card-{{ forloop.counter }}" onclick="this.classList.toggle('is-flipped')">
+            <div class="flashcard-face flashcard-face-front">
+                <div class="flex items-center justify-between text-xs font-bold text-[color:var(--color-muted)]">
+                    {% if card.article %}<span><i data-lucide="bookmark" class="w-4 h-4 inline"></i> ماده {{ card.article.number }}</span>{% else %}<span>فلش‌کارت</span>{% endif %}
+                    <span>برای دیدن پاسخ کلیک کنید</span>
+                </div>
+                <div class="my-auto py-3">
+                    <h4 class="font-black text-[color:var(--color-text)] leading-8">{{ card.front_text }}</h4>
+                </div>
+                <div class="text-xs text-[color:var(--color-muted)]">
+                    <i data-lucide="pointer" class="w-4 h-4 inline"></i> روی کارت ضربه بزنید
+                </div>
+            </div>
+
+            <div class="flashcard-face flashcard-face-back">
+                <div class="flex items-center justify-between text-xs font-bold text-[color:var(--color-primary)]">
+                    <span><i data-lucide="lightbulb" class="w-4 h-4 inline"></i> پاسخ و تحلیل</span>
+                    <span>پشت کارت</span>
+                </div>
+                <div class="my-auto py-3">
+                    <p class="text-[color:var(--color-text)] leading-8">{{ card.back_text }}</p>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="site-card text-center p-10">
+            <i data-lucide="inbox" class="w-12 h-12 mx-auto text-[color:var(--color-muted)] mb-3 opacity-40"></i>
+            <h5 class="font-black text-[color:var(--color-primary)]">فلش‌کارتی یافت نشد</h5>
+            <p class="text-sm text-[color:var(--color-muted)] mt-1">هنوز فلش‌کارتی برای مرور ثبت نشده است.</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    {% if flashcards %}
+    <div class="flex flex-col sm:flex-row justify-center gap-3">
+        <button class="site-btn site-btn--secondary" onclick="nextCard()">
+            <i data-lucide="skip-forward" class="w-4 h-4"></i>کارت بعدی
+        </button>
+    </div>
+    {% endif %}
+</div>
+
+<script>
+    let currentIndex = 1;
+    const totalCards = {{ flashcards|length|default:0 }};
+
+    function nextCard() {
+        if (totalCards === 0) return;
+        const currentCard = document.getElementById(`card-${currentIndex}`);
+        if (currentCard) {
+            currentCard.classList.add('hidden');
+            currentCard.classList.remove('is-flipped');
+        }
+        if (currentIndex < totalCards) {
+            currentIndex++;
+            const nextCardElem = document.getElementById(`card-${currentIndex}`);
+            if (nextCardElem) nextCardElem.classList.remove('hidden');
+            document.getElementById('cardProgress').textContent = `کارت ${currentIndex} از ${totalCards}`;
+        } else {
+            alert('تبریک! تمام فلش‌کارت‌های این بخش را مرور کردید.');
+            window.location.href = "{% url 'quiz_list_web' %}";
+        }
+    }
+</script>
+{% endblock %}

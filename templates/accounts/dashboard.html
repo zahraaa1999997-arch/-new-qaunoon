@@ -1,0 +1,94 @@
+{% extends 'base.html' %}
+
+{% block title %}داشبورد کاربری - قانون‌یار{% endblock %}
+
+{% block content %}
+<div class="space-y-8">
+    <div class="site-hero__card p-6 md:p-8">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-4">
+                <div class="w-16 h-16 rounded-2xl site-card__icon flex items-center justify-center">
+                    <i data-lucide="user" class="w-8 h-8"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-black text-[color:var(--color-primary)]">داشبورد مطالعه و یادگیری</h1>
+                    <p class="text-xs mt-1 text-[color:var(--color-muted)]">سلام {{ user.username }}، امروز آماده‌اید مواد جدید را مرور کنید؟</p>
+                </div>
+            </div>
+            <a href="/ai_assistant/chat/" class="site-btn site-btn--primary text-xs">
+                <i data-lucide="bot" class="w-4 h-4"></i>
+                گفتگو با چت‌بات حقوقی
+            </a>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="site-card flex flex-row items-center gap-4">
+            <div class="site-card__icon">
+                <i data-lucide="check-square" class="w-6 h-6"></i>
+            </div>
+            <div>
+                <div class="text-xs text-[color:var(--color-muted)]">تست‌های پاسخ‌داده‌شده</div>
+                <div class="text-xl font-bold mt-0.5">۲۴</div>
+            </div>
+        </div>
+        <div class="site-card flex flex-row items-center gap-4">
+            <div class="site-card__icon">
+                <i data-lucide="layers" class="w-6 h-6"></i>
+            </div>
+            <div>
+                <div class="text-xs text-[color:var(--color-muted)]">فلش‌کارت‌های مرورشده</div>
+                <div class="text-xl font-bold mt-0.5">۱۵</div>
+            </div>
+        </div>
+        <div class="site-card flex flex-row items-center gap-4">
+            <div class="site-card__icon">
+                <i data-lucide="clock-3" class="w-6 h-6"></i>
+            </div>
+            <div>
+                <div class="text-xs text-[color:var(--color-muted)]">اعتبار اشتراک باقی‌مانده</div>
+                <div class="text-xl font-bold mt-0.5">۴۵ روز</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="space-y-4">
+        <h2 class="text-sm font-bold text-[color:var(--color-muted)] flex items-center gap-2">
+            <i data-lucide="zap" class="w-4 h-4 text-[color:var(--color-accent)]"></i>
+            دسترسی سریع
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <a href="/laws/web/" class="site-card transition-all duration-300 hover:-translate-y-0.5">
+                <i data-lucide="scale" class="w-6 h-6 text-[color:var(--color-primary)]"></i>
+                <span class="font-bold text-sm block mt-2">بانک قوانین</span>
+                <span class="text-xs text-[color:var(--color-muted)] block mt-1">مشاهده مواد و نکات تحلیلی</span>
+            </a>
+            <a href="/quizzes/web/random/" class="site-card transition-all duration-300 hover:-translate-y-0.5">
+                <i data-lucide="shuffle" class="w-6 h-6 text-[color:var(--color-primary)]"></i>
+                <span class="font-bold text-sm block mt-2">آزمون تصادفی وکالت</span>
+                <span class="text-xs text-[color:var(--color-muted)] block mt-1">تست‌زنی با زمان و نمره منفی</span>
+            </a>
+            <a href="/quizzes/flashcards/" class="site-card transition-all duration-300 hover:-translate-y-0.5">
+                <i data-lucide="layers" class="w-6 h-6 text-[color:var(--color-primary)]"></i>
+                <span class="font-bold text-sm block mt-2">فلش‌کارت‌ها</span>
+                <span class="text-xs text-[color:var(--color-muted)] block mt-1">مرور سریع مواد قانونی</span>
+            </a>
+            <a href="/quizzes/web/summaries/" class="site-card transition-all duration-300 hover:-translate-y-0.5">
+                <i data-lucide="file-text" class="w-6 h-6 text-[color:var(--color-primary)]"></i>
+                <span class="font-bold text-sm block mt-2">خلاصه‌ها</span>
+                <span class="text-xs text-[color:var(--color-muted)] block mt-1">جمع‌بندی مطالب</span>
+            </a>
+            <a href="/quizzes/web/exam-tips/" class="site-card transition-all duration-300 hover:-translate-y-0.5">
+                <i data-lucide="lightbulb" class="w-6 h-6 text-[color:var(--color-primary)]"></i>
+                <span class="font-bold text-sm block mt-2">نکات مهم آزمونی</span>
+                <span class="text-xs text-[color:var(--color-muted)] block mt-1">مرور دام‌های تستی</span>
+            </a>
+            <a href="/quizzes/web/" class="site-card transition-all duration-300 hover:-translate-y-0.5">
+                <i data-lucide="check-square" class="w-6 h-6 text-[color:var(--color-primary)]"></i>
+                <span class="font-bold text-sm block mt-2">آزمون‌ها و فلش‌کارت‌ها</span>
+                <span class="text-xs text-[color:var(--color-muted)] block mt-1">همه ابزارهای تمرینی</span>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

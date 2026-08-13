@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}نکات مهم آزمونی - قانون‌یار{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto space-y-6">
+    <div class="site-hero__card p-6">
+        <h1 class="text-xl font-black text-[color:var(--color-primary)]">نکات مهم آزمونی</h1>
+        <p class="text-xs text-[color:var(--color-muted)] mt-2">نمونه نکات آموزشی برای جایگزینی با محتوای JSON نهایی</p>
+    </div>
+    <div class="grid gap-4">
+        {% for item in exam_tips %}
+        <article class="site-card">
+            <div class="flex items-center justify-between gap-3">
+                <h2 class="font-black text-[color:var(--color-primary)]">{{ item.title }}</h2>
+                <span class="site-pill text-xs">{{ item.priority }}</span>
+            </div>
+            <p class="text-sm leading-8 mt-3">{{ item.text }}</p>
+            {% if item.article %}<div class="text-xs text-[color:var(--color-muted)] mt-3">مرتبط با ماده {{ item.article.number }}</div>{% endif %}
+        </article>
+        {% empty %}
+        <div class="site-card text-center p-10">نکته‌ای ثبت نشده است.</div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

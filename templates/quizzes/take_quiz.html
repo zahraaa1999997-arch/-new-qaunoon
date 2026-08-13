@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ quiz.title }} - آزمون آنلاین{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto space-y-6">
+    <div class="site-hero__card p-4 flex flex-col md:flex-row items-center justify-between gap-4 sticky top-2 z-10">
+        <div>
+            <h5 class="text-lg font-black text-[color:var(--color-primary)]">{{ quiz.title }}</h5>
+            <p class="text-xs text-[color:var(--color-muted)]">تعداد سوالات: {{ questions|length }} سوال</p>
+        </div>
+        <div class="flex items-center gap-2">
+            <span class="site-pill text-xs">
+                <i data-lucide="timer" class="w-3.5 h-3.5"></i>
+                <span id="timer">{{ duration_minutes }}:00</span>
+            </span>
+            {% if quiz.negative_marking %}
+            <span class="site-pill text-xs">هر ۳ غلط = ۱ درست کسر</span>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="site-card p-4 text-xs leading-7">
+        <strong>نحوه محاسبه:</strong>
+        پاسخ صحیح +۱، پاسخ غلط -۱/{{ negative_ratio }} و پاسخ سفید ۰.
+        درصد از تقسیم نمره خام بر تعداد کل سوالات به دست می‌آید و معدل از ۲۰ نیز نمایش داده می‌شود.
+    </div>
+
+    <form method="post" action="" id="quizForm" class="space-y-4">
+        {% csrf_token %}
+        {% for question in questions %}
+        <div class="site-card" id="q-box-{{ question.id }}">
+            <div class="flex items-center justify-between mb-3">
+                <span class="site-pill text-xs">سوال {{ forloop.counter }}</span>
+                {% if question.article %}
+                <small class="text-xs text-[color:var(--color-muted)]">ماده {{ question.article.number }}</small>
+                {% endif %}
+            </div>
+            <p class="font-bold text-sm leading-loose mb-4">{{ question.text }}</p>
+
+            <div class="space-y-2">
+                <label class="flex items-center gap-3 p-3 rounded-2xl border border-[color:var(--border-color)] cursor-pointer transition bg-[color:var(--bg-card-strong)] option-label">
+                    <input class="accent-[color:var(--color-accent)]" type="radio" name="question_{{ question.id }}" value="1">
+                    <span class="text-sm">۱) {{ question.option_1 }}</span>
+                </label>
+                <label class="flex items-center gap-3 p-3 rounded-2xl border border-[color:var(--border-color)] cursor-pointer transition bg-[color:var(--bg-card-strong)] option-label">
+                    <input class="accent-[color:var(--color-accent)]" type="radio" name="question_{{ question.id }}" value="2">
+                    <span class="text-sm">۲) {{ question.option_2 }}</span>
+                </label>
+                <label class="flex items-center gap-3 p-3 rounded-2xl border border-[color:var(--border-color)] cursor-pointer transition bg-[color:var(--bg-card-strong)] option-label">
+                    <input class="accent-[color:var(--color-accent)]" type="radio" name="question_{{ question.id }}" value="3">
+                    <span class="text-sm">۳) {{ question.option_3 }}</span>
+                </label>
+                <label class="flex items-center gap-3 p-3 rounded-2xl border border-[color:var(--border-color)] cursor-pointer transition bg-[color:var(--bg-card-strong)] option-label">
+                    <input class="accent-[color:var(--color-accent)]" type="radio" name="question_{{ question.id }}" value="4">
+                    <span class="text-sm">۴) {{ question.option_4 }}</span>
+                </label>
+            </div>
+        </div>
+        {% empty %}
+        <div class="site-card text-center p-8">
+            <i data-lucide="message-square-warning" class="w-12 h-12 mx-auto text-[color:var(--color-muted)] mb-3 opacity-40"></i>
+            <p class="text-[color:var(--color-muted)] text-sm">هنوز سوالی برای این آزمون طراحی نشده است.</p>
+        </div>
+        {% endfor %}
+
+        {% if questions %}
+        <div class="text-center">
+            <button type="submit" class="site-btn site-btn--primary">
+                <i data-lucide="check-circle" class="w-4 h-4"></i>
+                ثبت و پایان آزمون
+            </button>
+        </div>
+        {% endif %}
+    </form>
+</div>
+
+<script>
+    document.querySelectorAll('.option-label').forEach(label => {
+        label.addEventListener('click', function() {
+            const input = this.querySelector('input[type="radio"]');
+            const name = input.getAttribute('name');
+            document.querySelectorAll(`input[name="${name}"]`).forEach(radio => {
+                radio.closest('.option-label').classList.remove('border-[color:var(--color-accent)]');
+            });
+            this.classList.add('border-[color:var(--color-accent)]');
+        });
+    });
+
+    let timeInSeconds = {{ duration_minutes }} * 60;
+    const timerDisplay = document.getElementById('timer');
+
+    function submitExamByTimeout() {
+        const form = document.getElementById('quizForm');
+        if (form) {
+            alert('زمان آزمون به پایان رسید. پاسخ‌های ثبت‌شده ارسال می‌شوند.');
+            form.submit();
+        }
+    }
+
+    const countdown = setInterval(() => {
+        const minutes = Math.floor(timeInSeconds / 60);
+        const seconds = timeInSeconds % 60;
+        timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+        if (timeInSeconds <= 0) {
+            clearInterval(countdown);
+            submitExamByTimeout();
+        }
+        timeInSeconds--;
+    }, 1000);
+</script>
+{% endblock %}

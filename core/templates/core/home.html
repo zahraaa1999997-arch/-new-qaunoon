@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="flex flex-col items-center justify-center text-center py-6 px-4">
+    <div class="mb-6">
+        <span class="site-pill">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            دستیار هوشمند آزمون وکالت
+        </span>
+    </div>
+
+    <div class="site-hero w-full max-w-4xl">
+        <h1 class="text-3xl md:text-4xl font-extrabold leading-tight text-[color:var(--color-primary)]">
+            یادگیری هوشمندانه قوانین و نکات تحلیلی با قانون‌یار
+        </h1>
+        <p class="max-w-2xl mx-auto leading-loose text-sm md:text-base text-[color:var(--color-muted)]">
+            دسترسی یکپارچه به مواد قانونی، نکات اختصاصی، آراء وحدت رویه، فلش‌کارت‌های لایتنر و چت‌بات هوشمند پاسخگوی سوالات حقوقی.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="/accounts/dashboard/" class="site-btn site-btn--primary">
+                <i data-lucide="layout-dashboard"></i>
+                ورود به داشبورد کاربری
+            </a>
+            <a href="/laws/web/" class="site-btn site-btn--secondary">
+                <i data-lucide="search"></i>
+                جستجو در قوانین
+            </a>
+        </div>
+
+        <div class="site-hero__card grid gap-4 md:grid-cols-3 mt-2">
+            <div class="site-card text-right">
+                <div class="site-card__icon mb-3">
+                    <i data-lucide="book-open"></i>
+                </div>
+                <h3 class="font-semibold mb-2 text-[color:var(--color-primary)]">مرور سریع قوانین</h3>
+                <p class="text-sm leading-7 text-[color:var(--color-muted)]">دسترسی سریع به مواد و مفاهیم کلیدی برای مرور حرفه‌ای.</p>
+            </div>
+            <div class="site-card text-right">
+                <div class="site-card__icon mb-3">
+                    <i data-lucide="brain-circuit"></i>
+                </div>
+                <h3 class="font-semibold mb-2 text-[color:var(--color-primary)]">تمرین و آزمون هوشمند</h3>
+                <p class="text-sm leading-7 text-[color:var(--color-muted)]">آزمون‌های هدفمند و فلش‌کارت برای تثبیت مطالب در کوتاه‌ترین زمان.</p>
+            </div>
+            <div class="site-card text-right">
+                <div class="site-card__icon mb-3">
+                    <i data-lucide="bot"></i>
+                </div>
+                <h3 class="font-semibold mb-2 text-[color:var(--color-primary)]">پشتیبانی 24/7</h3>
+                <p class="text-sm leading-7 text-[color:var(--color-muted)]">چت‌بات برای پاسخ‌گویی سریع به سؤالات حقوقی و مسیر یادگیری.</p>
+            </div>
+        </div>
+
+        <div class="w-full max-w-3xl mx-auto rounded-[1.25rem] p-4 md:p-6 site-card space-y-4">
+            <input type="text" placeholder="جستجوی ماده قانونی..." class="site-input">
+            <input type="text" placeholder="جستجو در آراء وحدت رویه..." class="site-input">
+        </div>
+
+        <div class="mt-4 text-center space-y-1">
+            <div class="text-2xl font-black text-[color:var(--color-accent)]">+۱,۳۳۵</div>
+            <div class="text-xs text-[color:var(--color-muted)]">ماده قانون مدنی و جزا</div>
+        </div>
+    </div>
+</div>
+{% endblock %}

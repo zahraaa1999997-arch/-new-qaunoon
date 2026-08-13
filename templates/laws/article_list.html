@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}مواد قانونی - قانون‌یار{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <div class="site-hero__card p-6">
+        <div class="text-center mb-4">
+            <h2 class="text-2xl font-black text-[color:var(--color-primary)]">بانک مواد قانونی و نکات تحلیلی</h2>
+            <p class="text-sm text-[color:var(--color-muted)] mt-1">شماره ماده یا موضوع مورد نظر خود را جستجو کنید.</p>
+        </div>
+
+        <form method="get" class="relative">
+            <div class="relative">
+                <i data-lucide="search" class="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[color:var(--color-muted)]"></i>
+                <input type="text" name="q" class="site-input pr-12 text-sm" placeholder="جستجو در متن، شماره ماده یا نکات..." value="{{ request.GET.q|default:'' }}">
+                <button type="submit" class="site-btn site-btn--primary absolute left-2 top-1/2 -translate-y-1/2 px-4 py-2 text-xs">جستجو</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="space-y-4">
+        {% for article in articles %}
+        <div class="site-card">
+            <div class="flex items-center justify-between gap-3 mb-3">
+                <a href="/laws/web/{{ article.id }}/" class="site-pill">ماده {{ article.number }}</a>
+                <span class="text-xs text-[color:var(--color-muted)]">{{ article.category.title }}</span>
+            </div>
+
+            {% if article.title %}
+            <h5 class="font-black text-[color:var(--color-primary)] mb-3">{{ article.title }}</h5>
+            {% endif %}
+            <p class="leading-8 text-[color:var(--color-text)]">{{ article.content }}</p>
+
+            {% if article.katouzian_note %}
+            <div class="rounded-2xl border border-[color:var(--border-color)] bg-[color:var(--bg-card-strong)] p-4 mt-4 text-sm leading-8">
+                <div class="flex items-center gap-2 mb-2 text-[color:var(--color-primary)] font-bold">
+                    <i data-lucide="lightbulb" class="w-4 h-4"></i>
+                    نکته دکتر کاتوزیان
+                </div>
+                <p class="text-[color:var(--color-muted)]">{{ article.katouzian_note.note_text }}</p>
+            </div>
+            {% endif %}
+        </div>
+        {% empty %}
+        <div class="site-card text-center p-10">
+            <i data-lucide="folder-x" class="w-12 h-12 mx-auto text-[color:var(--color-muted)] mb-3 opacity-40"></i>
+            <p class="text-[color:var(--color-muted)] text-sm">هیچ ماده قانونی یافت نشد یا هنوز محتوایی وارد نشده است.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

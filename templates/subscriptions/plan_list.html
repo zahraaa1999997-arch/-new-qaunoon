@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}پلن‌های اشتراک - قانون‌یار{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <div class="site-hero__card text-center p-6">
+        <h2 class="text-2xl font-black text-[color:var(--color-primary)]">ارتقا به حساب ویژه</h2>
+        <p class="text-sm text-[color:var(--color-muted)] mt-1">دسترسی نامحدود به چت‌بات هوشمند، نکات کاتوزیان و بانک کامل سوالات</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {% for plan in plans %}
+        <div class="site-card flex flex-col justify-between">
+            <div>
+                <h4 class="font-bold text-[color:var(--color-primary)]">{{ plan.title }}</h4>
+                <div class="text-3xl font-black my-3 text-[color:var(--color-accent)]">{{ plan.price }} <span class="text-sm text-[color:var(--color-muted)]">تومان</span></div>
+                <p class="text-sm text-[color:var(--color-muted)] mb-4">{{ plan.description }}</p>
+                <ul class="text-sm text-[color:var(--color-muted)] space-y-2 text-right">
+                    <li>• دسترسی به تمام مواد قانونی</li>
+                    <li>• استفاده از دستیار هوشمند AI</li>
+                    <li>• شرکت در آزمون‌های آنلاین</li>
+                </ul>
+            </div>
+            <button class="site-btn site-btn--primary mt-4">انتخاب و خرید</button>
+        </div>
+        {% empty %}
+        <div class="col-span-full site-card text-center p-12">
+            <i data-lucide="gem" class="w-12 h-12 mx-auto text-[color:var(--color-muted)] mb-3 opacity-40"></i>
+            <h5 class="font-bold">پلنی ثبت نشده است</h5>
+            <p class="text-sm text-[color:var(--color-muted)] mt-1">پلن‌های اشتراک به زودی در پنل مدیریت قرار خواهند گرفت.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
